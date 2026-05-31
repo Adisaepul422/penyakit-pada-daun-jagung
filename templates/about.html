@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang KNN | Corn Disease Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --secondary: #1b4332;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .card {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+        }
+        
+        .formula-box {
+            background: #1e1e2e;
+            color: #00ff88;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        .advantage {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            border-radius: 10px;
+            padding: 12px 15px;
+        }
+        
+        .disadvantage {
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            border-radius: 10px;
+            padding: 12px 15px;
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            height: 100%;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2d6a4f, #1b4332);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px auto;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-transparent">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-leaf me-2"></i>
+                🌽 Corn Disease Detector
+            </a>
+            <a href="/" class="btn btn-outline-light">
+                <i class="fas fa-home me-2"></i>Kembali
+            </a>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <h1 class="text-center mb-4">
+                            <i class="fas fa-brain me-2" style="color: #2d6a4f;"></i>
+                            Algoritma K-Nearest Neighbors (KNN)
+                        </h1>
+                        
+                        <div class="alert alert-success">
+                            <i class="fas fa-quote-left me-2"></i>
+                            KNN adalah algoritma machine learning berbasis instance-based learning untuk klasifikasi dan regresi. 
+                            Algoritma ini mencari k tetangga terdekat dari data baru berdasarkan jarak dalam ruang fitur.
+                        </div>
+                        
+                        <h3 class="mt-4"><i class="fas fa-calculator me-2"></i> Rumus Jarak Euclidean</h3>
+                        <div class="formula-box mb-3">
+                            d(x,y) = √[(x₁-y₁)² + (x₂-y₂)² + ... + (xₙ-yₙ)²]
+                        </div>
+                        
+                        <h3 class="mt-4"><i class="fas fa-gears me-2"></i> Proses Kerja KNN</h3>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3 col-sm-6">
+                                <div class="step-card">
+                                    <div class="step-number">1</div>
+                                    <h6>Tentukan nilai k</h6>
+                                    <small>Jumlah tetangga (k=3 optimal)</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <div class="step-card">
+                                    <div class="step-number">2</div>
+                                    <h6>Hitung jarak</h6>
+                                    <small>Ke semua data training</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <div class="step-card">
+                                    <div class="step-number">3</div>
+                                    <h6>Ambil k terdekat</h6>
+                                    <small>Urutkan jarak terkecil</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3 col-sm-6">
+                                <div class="step-card">
+                                    <div class="step-number">4</div>
+                                    <h6>Voting mayoritas</h6>
+                                    <small>Tentukan kelas</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h4><i class="fas fa-thumbs-up text-success me-2"></i> Keunggulan</h4>
+                                <div class="advantage">✅ Sederhana dan mudah diimplementasikan</div>
+                                <div class="advantage mt-2">✅ Tidak perlu training (lazy learning)</div>
+                                <div class="advantage mt-2">✅ Dapat menangani data non-linear</div>
+                                <div class="advantage mt-2">✅ Bisa untuk klasifikasi & regresi</div>
+                            </div>
+                            <div class="col-md-6">
+                                <h4><i class="fas fa-thumbs-down text-danger me-2"></i> Kelemahan</h4>
+                                <div class="disadvantage">❌ Lambat pada dataset besar</div>
+                                <div class="disadvantage mt-2">❌ Sensitif terhadap nilai k</div>
+                                <div class="disadvantage mt-2">❌ Tidak efektif untuk data berdimensi tinggi</div>
+                                <div class="disadvantage mt-2">❌ Membutuhkan normalisasi fitur</div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="mt-4"><i class="fas fa-database me-2"></i> Dataset Daun Jagung</h3>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h5>📊 Statistik Dataset</h5>
+                                        <table class="table table-sm">
+                                            <tr><td>Total Sampel</td><td><strong>42</strong></td></tr>
+                                            <tr><td>Jumlah Fitur</td><td><strong>4 (GLCM)</strong></td></tr>
+                                            <tr><td>Jumlah Kelas</td><td><strong>2</strong></td></tr>
+                                            <tr><td>Sumber</td><td><strong>Jurnal Pendidikan Berkarakter (2025)</strong></td></tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <h5>🎯 2 Kelas Daun Jagung</h5>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-check-circle text-success"></i> <strong>Sehat</strong> - Tekstur daun normal</li>
+                                            <li><i class="fas fa-exclamation-triangle text-danger"></i> <strong>Corn Blast</strong> - Terinfeksi penyakit</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <img src="/static/confusion_matrix.png" class="img-fluid rounded shadow" 
+                                 style="max-width: 80%;">
+                            <p class="text-muted mt-2">Confusion Matrix - KNN Corn Disease Detection</p>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <a href="/" class="btn btn-success btn-lg">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                Mulai Deteksi
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
